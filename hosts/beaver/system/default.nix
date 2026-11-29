@@ -132,11 +132,15 @@
 
     # Root is a single 75G disk and fills during large rebuilds. Keep build
     # scratch on /var (separate 40G disk) and let Nix collect garbage instead
-    # of failing with ENOSPC when the store drops below 2G free.
-    build-dir = "/var/tmp/nix-builds";
+    # of failing with ENOSPC when the store drops below 2G free. Nix 2.34
+    # rejects a build-dir whose parent is world-writable, hence /var/lib
+    # instead of /var/tmp.
+    build-dir = "/var/lib/nix-builds";
     min-free = "2G";
     max-free = "6G";
   };
+
+  systemd.tmpfiles.rules = [ "d /var/lib/nix-builds 0755 root root -" ];
 
   boot = {
     tmp.cleanOnBoot = true;
