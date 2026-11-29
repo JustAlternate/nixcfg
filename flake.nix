@@ -56,6 +56,12 @@
       systemArm = "aarch64-linux";
 
       nixos-overlays = [
+        # yt-dlp defaults to deno as its JS runtime, which pulls rusty-v8 and
+        # fails to build on aarch64. nodejs is cached and supported.
+        (_: prev: {
+          yt-dlp = prev.yt-dlp.override { jsRuntime = prev.nodejs; };
+        })
+
         # Allow configurations to use pkgs.unstable.<package-name>.
         (_: prev: {
           unstable = import unstable-nixpkgs {
