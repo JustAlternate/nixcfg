@@ -1,4 +1,5 @@
 { config, ... }:
+# Auth model (YubiKey FIDO2 2FA + PIN unlock) documented in ../../../RUNBOOK-vaultwarden.md
 {
   services = {
     vaultwarden = {
