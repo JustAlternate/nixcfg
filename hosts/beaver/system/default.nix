@@ -112,6 +112,7 @@
     defaultUserShell = pkgs.zsh;
     users.root.openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKSO4cOiA8s9hVyPtdhUXdshxDXXPU15qM8xE0Ixfc21 justalternate@archlinux"
+      "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBE5GE/tk9sRYgTMqyX+ZA6D14JwBvKzG+8oVZZFpgFbQ2UjS2Hwc7qvd8+aFh2ErHH6Q2brtGpacfdSYWj2oTfs= loicw@80d1ce189852"
     ];
   };
 

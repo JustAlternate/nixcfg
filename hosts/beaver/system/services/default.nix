@@ -15,5 +15,6 @@ _: {
     ./headscale
     ./backups
     ./opencode
+    ./asktheworld
   ];
 }
