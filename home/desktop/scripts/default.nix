@@ -63,7 +63,10 @@ let
     fi
 
     sleep 0.1
-    waybar &
+    # waybar's pulseaudio module can abort (AudioBackend::connectContext); keep it alive
+    until waybar; do
+      sleep 2
+    done &
   '';
 
   switch_audio_output = pkgs.writeShellScriptBin "switch_audio_output" ''

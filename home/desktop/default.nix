@@ -8,6 +8,12 @@
     ./scripts
   ];
 
+  # PipeWire provides the Pulse server; stop libpulse from autospawning a
+  # second one. This also breaks waybar's pulseaudio-module connect loop.
+  xdg.configFile."pulse/client.conf".text = ''
+    autospawn = no
+  '';
+
   home.packages = with pkgs; [
     numix-icon-theme-circle
     colloid-icon-theme
