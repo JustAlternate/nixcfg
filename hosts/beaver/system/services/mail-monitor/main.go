@@ -117,6 +117,14 @@ func getEnvDuration(key string, fallback time.Duration) time.Duration {
 	return fallback
 }
 
+func newTLSConfig(host string) *tls.Config {
+	insecure := host == "localhost" || host == "127.0.0.1"
+	return &tls.Config{
+		ServerName:         host,
+		InsecureSkipVerify: insecure, //nolint:gosec
+	}
+}
+
 // ---- SMTP ----
 
 // sendProbe sends a test email via SMTP with implicit TLS (port 465).
@@ -134,19 +142,12 @@ func sendProbe(cfg Config) (subject string, elapsed time.Duration, err error) {
 		time.Now().UTC().Format(time.RFC1123Z),
 	)
 
-	// localhost/127.0.0.1: skip TLS verification (internal cert)
-	insecure := cfg.SMTPHost == "localhost" || cfg.SMTPHost == "127.0.0.1"
-	tlsConfig := &tls.Config{
-		ServerName:         cfg.SMTPHost,
-		InsecureSkipVerify: insecure, //nolint:gosec
-	}
-
 	// Implicit TLS (SMTPS) — dial directly over TLS, no STARTTLS handshake needed
 	tlsConn, dialErr := tls.DialWithDialer(
 		&net.Dialer{Timeout: 15 * time.Second},
 		"tcp",
 		addr,
-		tlsConfig,
+		newTLSConfig(cfg.SMTPHost),
 	)
 	if dialErr != nil {
 		err = fmt.Errorf("SMTP dial: %w", dialErr)
@@ -392,11 +393,7 @@ func findAndDeleteMail(addr, user, password, subject string, tlsConfig *tls.Conf
 func waitForMail(cfg Config, subject string, deadline time.Time) (elapsed time.Duration, err error) {
 	start := time.Now()
 
-	insecure := cfg.IMAPHost == "localhost" || cfg.IMAPHost == "127.0.0.1"
-	tlsConfig := &tls.Config{
-		ServerName:         cfg.IMAPHost,
-		InsecureSkipVerify: insecure, //nolint:gosec
-	}
+	tlsConfig := newTLSConfig(cfg.IMAPHost)
 	addr := net.JoinHostPort(cfg.IMAPHost, strconv.Itoa(cfg.IMAPPort))
 
 	for {
@@ -423,11 +420,7 @@ func waitForMail(cfg Config, subject string, deadline time.Time) (elapsed time.D
 // cleanupOldProbes removes any stale probe mails left in INBOX
 // (e.g. from a previous run that crashed before cleanup).
 func cleanupOldProbes(cfg Config) {
-	insecure := cfg.IMAPHost == "localhost" || cfg.IMAPHost == "127.0.0.1"
-	tlsConfig := &tls.Config{
-		ServerName:         cfg.IMAPHost,
-		InsecureSkipVerify: insecure, //nolint:gosec
-	}
+	tlsConfig := newTLSConfig(cfg.IMAPHost)
 	addr := net.JoinHostPort(cfg.IMAPHost, strconv.Itoa(cfg.IMAPPort))
 
 	c, err := dialIMAP(addr, tlsConfig)

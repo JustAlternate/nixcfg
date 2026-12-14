@@ -4,7 +4,6 @@
   services = {
     vaultwarden = {
       enable = true;
-      # backupDir = "/root/backup/vaultwarden";
       config = {
         domain = "https://vaultwarden.justalternate.com";
         rocketAddress = "127.0.0.1";

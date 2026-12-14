@@ -69,13 +69,6 @@
           escape = false;
           on-click = "playerctl play-pause";
         };
-        "hyprland/window" = {
-          max-length = 22;
-          separate-outputs = false;
-          rewrite = {
-            "" = " 🙈 No Windows? ";
-          };
-        };
         "memory" = {
           interval = 10;
           format = " {}%";
@@ -84,10 +77,6 @@
         "cpu" = {
           interval = 10;
           format = " {usage:2}%";
-          tooltip = true;
-        };
-        "disk" = {
-          format = " {free}";
           tooltip = true;
         };
         "network" = {

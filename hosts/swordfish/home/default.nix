@@ -4,7 +4,6 @@ let
 
   qwen38 = pkgs.writeShellApplication {
     name = "qwen38";
-    runtimeInputs = [ ];
     text = ''
       # Qwen3.8-27B dense IQ4-MIX (vmarcelo, 14.11 GB, 4.13 BPW, imatrix
       # mixed-tensor: sensitive trio @Q5_K+) on patched b10408 llama.cpp

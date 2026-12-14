@@ -23,7 +23,7 @@ This project strictly separates system-level configuration (NixOS) from user-lev
 - **`hosts/`**: The entry points for every machine.
   - `hosts/<hostname>/system/`: OS-level configuration (hardware, boot, networking).
   - `hosts/<hostname>/home/`: User-level configuration entry point (imports from `../../home/`).
-- **`home/`**: Reusable **Home Manager** configurations, broken down by domain (`cli`, `desktop`, `dev`, `packages`, `shell`).
+- **`home/`**: Reusable **Home Manager** configurations, broken down by domain (`cli`, `desktop`, `dev`, `shell`); common packages live in `home/default.nix`.
 - **`profiles/`**: Reusable **System-level** configurations (e.g., `profiles/nixos/core`, `profiles/nixos/desktop`).
 - **`modules/`**: Custom defined Nix options (using `lib.mkOption`).
   - `modules/nixos/`: System-level custom modules (e.g., tailscale, sops).

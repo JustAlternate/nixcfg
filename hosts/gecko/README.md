@@ -1,43 +1,23 @@
 # Gecko Hosts Configuration
 
-This directory contains NixOS configurations for Raspberry Pi devices (gecko hosts).
+NixOS configuration for the Raspberry Pi cluster (3x Pi 3B+, 1x Pi 4B) on static
+addresses `192.168.1.11`–`192.168.1.14`.
 
-## Overview
+- `default.nix` — shared base configuration
+- `geckoNixos1.nix` … `geckoNixos4.nix` — per-node hostname, static IP, hardware
+- `geckoNixosRPI-sd-image.nix` — SD image builder (select the node to flash in `imports`)
+- `hardware-pi3b+.nix` / `hardware-pi4.nix` — hardware definitions
 
-The `gecko` hosts are Raspberry Pi-based systems running NixOS. This directory includes:
-
-- **geckoNixos1-4**: Individual Raspberry Pi configurations
-- **geckoNixosRPI3-sd-image.nix**: SD image builder for Raspberry Pi 3 B+ devices
-- **hardware-pi3b+.nix**: Hardware configuration for Raspberry Pi 3 B+
-- **hardware-pi4.nix**: Hardware configuration for Raspberry Pi 4
-- **default.nix**: Shared base configuration for all gecko hosts
-
-## Building an SD Image
-
-To build an SD image for Raspberry Pi 3 B+ devices:
+Build an SD image:
 
 ```bash
-cd ~/nixcfg
-nix build .#nixosConfigurations.geckoNixosRPI3SdImage.config.system.build.sdImage
+nix build .#nixosConfigurations.geckoNixosRPISdImage.config.system.build.sdImage
 ```
 
-The build will create a compressed image file in the `result/` directory.
+Then flash `result/sd-image/geckoNixosRPI-sd-image.img` with `dd` or Etcher.
 
-## Flashing the Image
-
-After building, you can flash the image to an SD card using `dd`:
-
-```bash
-# Flash to SD card (replace /dev/sdX with your SD card device)
-sudo dd if=result/sd-image/geckoNixosRPI3-sd-image.img of=/dev/sdX bs=4M status=progress
-```
-
-## Maintenance
-
-To update an existing system:
+Update a running node:
 
 ```bash
 sudo nixos-rebuild switch --flake .#geckoNixos<number>
 ```
-
-Replace `<number>` with the appropriate host number (1-4).

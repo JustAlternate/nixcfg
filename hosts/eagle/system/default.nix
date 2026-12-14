@@ -1,10 +1,11 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   # CONFIGURATION FOR A TUXEDO InfinityBook Pro 14 Gen10 AMD
   imports = [
     ./hardware.nix
     ../../../modules/nixos/tailscale.nix
     ../../../profiles/nixos/desktop
+    ../../../profiles/nixos/laptop.nix
     ../../../profiles/nixos/desktop/yubikey.nix
     ../../../profiles/nixos/core/identity.nix
     ../../../profiles/nixos/core/nix.nix
@@ -18,8 +19,6 @@
   console.earlySetup = true;
   console.font = "${pkgs.terminus_font}/share/consolefonts/ter-124n.psf.gz";
 
-  # Podman instead of Docker (desktop profile enables docker; override here)
-  virtualisation.docker.enable = lib.mkForce false;
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
@@ -52,48 +51,27 @@
   services = {
     openssh.enable = true;
 
-    xserver = {
-      videoDrivers = [ "amdgpu" ];
-      wacom.enable = true;
-    };
+    xserver.wacom.enable = true;
 
-    # Low-power laptop: battery-aware power management
-    upower.enable = true;
-
-    tlp = {
-      enable = true;
-      settings = {
-        # Portable (battery)
-        CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
-        PLATFORM_PROFILE_ON_BAT = "low-power";
-        CPU_BOOST_ON_BAT = 0;
-        CPU_HWP_DYN_BOOST_ON_BAT = 0;
-        AMDGPU_ABM_LEVEL_ON_BAT = 3;
-        # Plugged-in (AC)
-        CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
-        CPU_SCALING_GOVERNOR_ON_AC = "performance";
-        RADEON_DPM_PERF_LEVEL_ON_AC = "high";
-        PLATFORM_PROFILE_ON_AC = "performance";
-        CPU_BOOST_ON_AC = 1;
-        CPU_HWP_DYN_BOOST_ON_AC = 1;
-        AMDGPU_ABM_LEVEL_ON_AC = 0;
-        # Helps long-term battery health
-        START_CHARGE_THRESH_BAT0 = 75;
-        STOP_CHARGE_THRESH_BAT0 = 90;
-      };
+    tlp.settings = {
+      # Plugged-in (AC)
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      RADEON_DPM_PERF_LEVEL_ON_AC = "high";
+      PLATFORM_PROFILE_ON_AC = "performance";
+      CPU_BOOST_ON_AC = 1;
+      CPU_HWP_DYN_BOOST_ON_AC = 1;
+      AMDGPU_ABM_LEVEL_ON_AC = 0;
     };
   };
 
-  environment = {
-    systemPackages = with pkgs; [
-      powertop
-      lm_sensors
-      vulkan-tools
-    ];
-  };
+  environment.systemPackages = with pkgs; [
+    powertop
+    lm_sensors
+    vulkan-tools
+  ];
 
   hardware = {
-    bluetooth.enable = true;
     graphics.enable = true;
 
     opentabletdriver = {

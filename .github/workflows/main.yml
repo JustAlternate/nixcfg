@@ -26,26 +26,22 @@ jobs:
         run: nix run nixpkgs#nixfmt-tree -- --fail-on-change
 
       - name: Lint (statix)
-        run: |
-          nix run nixpkgs#statix -- check .
+        run: nix run nixpkgs#statix -- check .
 
       - name: Dead Code Detection (deadnix)
         run: nix run nixpkgs#deadnix -- . -f
 
       - name: SOPS Secrets Validation
-        run: |
-          nix run nixpkgs#sops -- filestatus secrets/secrets.yaml
+        run: nix run nixpkgs#sops -- filestatus secrets/secrets.yaml
 
       - name: Flake Check
         run: |
           set -euo pipefail
-          # `nix flake check` forces every nixosConfigurations.*.toplevel in a
-          # single Nix process. On the 7 GB private-repo runner that OOMs and
-          # kills the runner. Evaluate each output in its own invocation so peak
-          # memory stays bounded; any evaluation error still fails the job.
-          for p in recall deepseek-harness; do
-            echo "::group::packages.x86_64-linux.$p"
-            nix eval --raw ".#packages.x86_64-linux.$p.drvPath" >/dev/null
+          # Evaluate each output in its own invocation to bound peak memory on
+          # the CI runner; any evaluation error still fails the job.
+          for system in x86_64-linux aarch64-linux; do
+            echo "::group::packages.$system.recall"
+            nix eval --raw ".#packages.$system.recall.drvPath" >/dev/null
             echo "::endgroup::"
           done
           for h in $(nix eval --raw .#nixosConfigurations --apply 'a: builtins.concatStringsSep " " (builtins.attrNames a)'); do

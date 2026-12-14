@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   users.users.asktheworld = {
     isSystemUser = true;
@@ -7,16 +7,29 @@
   };
   users.groups.asktheworld = { };
 
-  systemd.tmpfiles.rules = [
-    "d /var/lib/asktheworld 0755 root root -"
-    "f /var/lib/asktheworld/env 0600 root root - OPENROUTER_API_KEY=REPLACE_ME"
-  ];
+  systemd.tmpfiles.rules = [ "d /var/lib/asktheworld 0755 root root -" ];
+
+  sops.templates."asktheworld-env" = {
+    path = "/run/secrets/asktheworld-env";
+    owner = "asktheworld";
+    group = "asktheworld";
+    mode = "0400";
+    content = ''
+      OPENROUTER_API_KEY=${config.sops.placeholder.OPENROUTER_API_KEY}
+    '';
+  };
 
   systemd.services.asktheworld = {
     description = "Ask the World (world-heatmap)";
     wantedBy = [ "multi-user.target" ];
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
+    after = [
+      "network-online.target"
+      "sops-install-secrets.service"
+    ];
+    wants = [
+      "network-online.target"
+      "sops-install-secrets.service"
+    ];
 
     serviceConfig = {
       Type = "simple";
@@ -26,7 +39,7 @@
       ExecStart = "${pkgs.nodejs_22}/bin/node server.js";
       Restart = "on-failure";
       RestartSec = "5s";
-      EnvironmentFile = "/var/lib/asktheworld/env";
+      EnvironmentFile = config.sops.templates."asktheworld-env".path;
 
       # Hardening (node's JIT needs writable+executable memory, so no MemoryDenyWriteExecute)
       NoNewPrivileges = true;

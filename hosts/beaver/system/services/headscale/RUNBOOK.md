@@ -8,9 +8,9 @@ Hosted on: beaver (`nixos-beaver-8gb-nbg1-3`)
 
 1. Import the tailscale module in the host config:
    ```nix
-   imports = [ ../../../modules/tailscale.nix ... ];
+   imports = [ ../../../modules/nixos/tailscale.nix ... ];
    ```
-2. Rebuild: `sudo nixos-rebuild switch --flake .#<hostname>`
+2. Rebuild: `sudo nixos-rebuild switch --flake .#<hostname>Nixos`
 3. Approve on headscale (see below)
 
 ## Add a non-NixOS node

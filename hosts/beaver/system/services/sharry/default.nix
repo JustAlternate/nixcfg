@@ -11,7 +11,7 @@
   services = {
     sharry = {
       enable = true;
-      package = inputs.sharry.packages.${pkgs.system}.sharry;
+      package = inputs.sharry.packages.${pkgs.stdenv.hostPlatform.system}.sharry;
       config = {
         base-url = "https://share.justalternate.com";
         bind = {

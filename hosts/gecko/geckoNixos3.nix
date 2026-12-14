@@ -72,7 +72,7 @@
   environment.systemPackages = with pkgs; [
     firefox
     openbox
-    xorg.xrandr
-    xorg.xinit
+    xrandr
+    xinit
   ];
 }

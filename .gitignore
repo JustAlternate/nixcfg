@@ -1,21 +1,9 @@
 .opencode
-# Compiled files
-.terraform/
-secrets.tfvars
-secrets.auto.tfvars
-.terraform.*
-.terraform./**
-*.tfstate*
-*.tfstate.backup
-*.tfstate.lock.info
-terraform.tfvars
-
-# Go build artifacts
-/mcp-opencode-bridge
-packages/mcp-opencode-bridge/mcp-opencode-bridge
 
 # cptr runtime data (chat history, task logs)
 .cptr/
+
+# Build outputs
 result
 result-*
 

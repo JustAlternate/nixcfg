@@ -19,10 +19,7 @@ in
 
   xdg.configFile = {
     "io.datasette.llm/aliases.json".source = ./llm-aliases.json;
+    "opencode/AGENTS.md".source = ./AGENTS.md;
     "opencode/skills/recall/SKILL.md".source = ./SKILL.md;
-  };
-
-  home.file = {
-    ".config/opencode/AGENTS.md".source = ./AGENTS.md;
   };
 }

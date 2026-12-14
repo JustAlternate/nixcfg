@@ -2,17 +2,14 @@
 {
   programs.ghostty = {
     enable = true;
-    package = if pkgs.stdenv.isDarwin then null else pkgs.ghostty;
+    package = pkgs.ghostty;
     settings = {
       clipboard-read = "allow";
       clipboard-write = "allow";
-      macos-non-native-fullscreen = true;
-      macos-option-as-alt = "right";
       window-save-state = "never";
       desktop-notifications = false;
       app-notifications = "no-clipboard-copy";
       font-family = "Hack Nerd Font";
-      macos-titlebar-proxy-icon = "hidden";
       title = "Terminal";
       font-size = 18;
       quit-after-last-window-closed = true;

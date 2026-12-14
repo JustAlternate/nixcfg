@@ -2,7 +2,6 @@
 {
   imports = [
     ../../profiles/nixos/core/nix.nix
-    ./services/default.nix
     ../../modules/nixos/tailscale.nix
     ../../modules/nixos/sops.nix
   ];
@@ -23,7 +22,6 @@
 
   time.timeZone = "Europe/Paris";
 
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
   console = {
     font = "Lat2-Terminus16";
@@ -88,5 +86,5 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  system.stateVersion = "24.05"; # Did you read the comment?
+  system.stateVersion = "24.05";
 }

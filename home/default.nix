@@ -1,12 +1,4 @@
 { pkgs, ... }:
-let
-  desktopInfra = import ./packages/desktop-infra.nix { inherit pkgs; };
-  browsers = import ./packages/browsers.nix { inherit pkgs; };
-  communication = import ./packages/communication.nix { inherit pkgs; };
-  productivity = import ./packages/productivity.nix { inherit pkgs; };
-  media = import ./packages/media.nix { inherit pkgs; };
-  gaming = import ./packages/gaming.nix { inherit pkgs; };
-in
 {
   imports = [
     ./shell
@@ -17,7 +9,62 @@ in
     ../modules/home/ssh.nix
   ];
 
-  home.packages = desktopInfra ++ browsers ++ communication ++ productivity ++ media ++ gaming;
+  home.packages = with pkgs; [
+    awww
+    libnotify
+    brightnessctl
+    grim
+    slurp
+    hyprland-protocols
+    hyprcursor
+    pwvucontrol
+    pulseaudio
+    networkmanagerapplet
+    networkmanager
+    thunar
+    thunar-volman
+    bluez
+    blueman
+    playerctl
+
+    librewolf
+    chromium
+    playwright-mcp
+
+    thunderbird
+    unstable.vesktop
+    birdtray
+    patray
+    fractal
+
+    bitwarden-desktop
+    libreoffice-qt-fresh
+    texliveFull
+    wireguard-ui
+    wg-netmanager
+    wireguard-tools
+    yubioath-flutter
+    yubikey-manager
+    yubikey-agent
+
+    gimp
+    vlc
+    obs-studio
+    mupdf
+    mpv
+    imagemagick
+    satty
+    feh
+    audacity
+
+    steam
+    mgba
+    prismlauncher
+    osu-lazer-bin
+    wine
+    winetricks
+    wine-wayland
+  ];
 
   xdg.mimeApps = {
     enable = true;

@@ -3,7 +3,6 @@
   imports = [
     ./cachix.nix
     ./hyprland.nix
-    ./docker.nix
   ];
 
   environment = {

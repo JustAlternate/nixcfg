@@ -68,8 +68,6 @@ in
 
     packages = with pkgs; [
       upower
-      brightnessctl
-      pwvucontrol
       opentabletdriver
       power_profile
     ];

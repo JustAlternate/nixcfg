@@ -1,64 +1,48 @@
 { pkgs, ... }:
 {
-  home = {
-    packages = with pkgs; [
-      poetry
-      SDL2
-      SDL2_image
-      SDL2_gfx
-      (python3.withPackages (
-        ps: with ps; [
-          jupytext
-          notebook
-          sentencepiece
-          flask
-          keyboard
-          # pyautogui
-          # sklearn-compat
-          accelerate
-          patool
-          einops
-          requests
-          mysql-connector
-          hypothesis
-          ollama
-          # jupyterlab
-          pygame
-          psutil
-          pygame-sdl2
-          matplotlib
-          numpy
-          # opencv4
-          pandas
-          pillow
-          pip
-          pipenv
-          plotly
-          requests
-          # scipy
-          # seaborn
-          transformers
-          virtualenv
-          # scikit-image
-          # ipympl
-          # scikit-learn
-          # networkx
-          boto3
-          # pyvis
-          # nltk
-          psycopg2
-          pymysql
-          # rdflib
-          tkinter
-          marimo
-          duckdb
-          altair
-          polars
-          pyarrow
-          sqlglot
-          nbformat
-        ]
-      ))
-    ];
-  };
+  home.packages = with pkgs; [
+    poetry
+    SDL2
+    SDL2_image
+    SDL2_gfx
+    (python3.withPackages (
+      ps: with ps; [
+        accelerate
+        altair
+        boto3
+        duckdb
+        einops
+        flask
+        hypothesis
+        jupytext
+        keyboard
+        marimo
+        matplotlib
+        mysql-connector
+        nbformat
+        notebook
+        numpy
+        ollama
+        pandas
+        patool
+        pillow
+        pip
+        pipenv
+        plotly
+        polars
+        psutil
+        psycopg2
+        pyarrow
+        pygame
+        pygame-sdl2
+        pymysql
+        requests
+        sentencepiece
+        sqlglot
+        tkinter
+        transformers
+        virtualenv
+      ]
+    ))
+  ];
 }
