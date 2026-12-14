@@ -150,6 +150,13 @@
   };
 
   systemd.services.restic-backups-beaver = {
+    # KillMode=mixed: restic's sftp.command (sshpass+ssh) can linger after
+    # restic exits when the StorageBox session close hangs. With the default
+    # control-group mode systemd waits out TimeoutStopSec (90s), SIGKILLs it,
+    # and marks the unit failed(timeout) even though backup+check succeeded
+    # (seen 2026-12-10). mixed SIGKILLs remaining cgroup processes as soon as
+    # the main process (last ExecStart) exits instead.
+    serviceConfig.KillMode = "mixed";
     requires = [
       "postgresqlBackup-dawarich.service"
       "postgresqlBackup-sharry.service"

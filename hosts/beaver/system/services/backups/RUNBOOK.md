@@ -104,6 +104,21 @@ journalctl -u restic-backups-beaver.service --since today --no-pager
 sudo systemctl start restic-backups-beaver.service
 ```
 
+## `failed (timeout)` after a successful backup
+
+The unit has `KillMode=mixed`. Restic's `sshpass`/`ssh` SFTP child can linger
+after restic exits if the StorageBox session close hangs; systemd then kills
+the leftover processes as soon as the main process exits. (Before 2026-12-10
+the default `control-group` mode waited out the 90s `TimeoutStopSec`, SIGKILLed
+the child, and marked the unit `failed (timeout)` even though the snapshot was
+saved and `restic check` reported no errors.)
+
+If the unit is in that state: confirm in the journal that the
+`snapshot <id> saved` line and `no errors were found` from check are present,
+then
+`systemctl reset-failed restic-backups-beaver.service` is safe — the backup
+itself succeeded; no rerun is needed for data safety.
+
 ## List snapshots
 
 ```bash
