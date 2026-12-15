@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  dd-stack = pkgs.callPackage ../packages/dd-stack { };
+in
 {
   imports = [
     ./shell
@@ -64,6 +67,7 @@
     wine
     winetricks
     wine-wayland
+    dd-stack
   ];
 
   xdg.mimeApps = {
