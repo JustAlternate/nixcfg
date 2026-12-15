@@ -11,6 +11,7 @@
     ../../../home/shell/packages.nix
     ../../../modules/home/ssh.nix
     ../../../modules/home/git.nix
+    ../../../modules/home/tmux.nix
     inputs.sops-nix.homeManagerModules.sops
     ./agent.nix
   ];
@@ -24,10 +25,6 @@
     sessionVariables = {
       EDITOR = "nvim";
     };
-  };
-
-  zsh = {
-    tmuxAutoStart.enable = false;
   };
 
   programs.home-manager.enable = true;

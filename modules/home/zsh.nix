@@ -60,9 +60,9 @@ in
 
         ${optionalString cfg.tmuxAutoStart.enable ''
           # Auto-start tmux: attach to session "main" if it exists, otherwise create it.
-          # Skipped on the Linux VT (where Hyprland owns login) — only fire inside a
-          # real terminal emulator once a Wayland session is up.
-          if command -v tmux >/dev/null && [ -z "$TMUX" ] && [ -n "$WAYLAND_DISPLAY" ]; then
+          # Enabled in graphical terminals and SSH sessions; skipped on local Linux VTs
+          # (where Hyprland owns login).
+          if command -v tmux >/dev/null && [ -z "$TMUX" ] && { [ -n "$WAYLAND_DISPLAY" ] || [ -n "$SSH_CONNECTION" ]; }; then
             exec tmux new-session -A -s main
           fi
         ''}
