@@ -27,6 +27,7 @@
     fqdn = "mail.justalternate.com";
     domains = [
       "justalternate.com"
+      "justalternate.fr"
       "mail.justalternate.com"
     ];
 
@@ -42,6 +43,7 @@
           "postmaster@justalternate.com"
           "loicw@mail.justalternate.com"
           "dawarich@justalternate.com"
+          "@justalternate.fr"
         ];
       };
       "monitor@justalternate.com" = {

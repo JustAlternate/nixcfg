@@ -5,7 +5,7 @@ Self-hosted mail server using [simple-nixos-mailserver](https://gitlab.com/simpl
 ## Configuration
 
 - **FQDN:** `mail.justalternate.com`
-- **Domains:** `justalternate.com`, `mail.justalternate.com`
+- **Domains:** `justalternate.com`, `justalternate.fr`, `mail.justalternate.com`
 - **DKIM:** 2048-bit RSA, selector `mail2024`
 - **TLS:** ACME via nginx (Let's Encrypt), auto-reloads postfix/dovecot on renewal
 
@@ -13,7 +13,7 @@ Self-hosted mail server using [simple-nixos-mailserver](https://gitlab.com/simpl
 
 | Account                       | Purpose                              |
 |-------------------------------|--------------------------------------|
-| `loicw@justalternate.com`     | Primary mailbox (+ postmaster alias) |
+| `loicw@justalternate.com`     | Primary mailbox (+ postmaster alias, catch-all for `justalternate.fr`) |
 | `monitor@justalternate.com`   | Automated end-to-end probe           |
 
 ## Cloudflare Email Routing Fallback
@@ -31,8 +31,11 @@ For this to work, beaver accepts mail for the `mail.justalternate.com` subdomain
 aliases = [
   "postmaster@justalternate.com"
   "loicw@mail.justalternate.com"
+  "@justalternate.fr"
 ];
 ```
+
+`justalternate.fr` MX points directly to `mail.justalternate.com`; all addresses at that domain are routed to `loicw@justalternate.com` via the catch-all alias.
 
 ## Services
 
