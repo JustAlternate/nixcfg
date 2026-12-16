@@ -74,6 +74,7 @@ in
       upower
       opentabletdriver
       power_profile
+      unstable.codex
     ];
   };
 }
