@@ -128,7 +128,7 @@ hl.config({
 ---- KEYBINDINGS ----
 ----------------------
 
-local mainMod = "ALT_R"
+local mainMod = "ALT"
 
 -- Application bindings
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -config ~/.config/rofi/bottom_large.rasi -show drun -sort || pkill rofi"))
