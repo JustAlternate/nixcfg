@@ -282,6 +282,26 @@
         "type": "github"
       }
     },
+    "hypruse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796062436,
+        "narHash": "sha256-CL+dx8qHLCRhf4jU96wAoIBbPr60ZZ2KdkY9TahTdpw=",
+        "owner": "IlyasKhallouki",
+        "repo": "hypruse",
+        "rev": "080aa35e199fd5c0f46c631af3a5d081c65c7139",
+        "type": "github"
+      },
+      "original": {
+        "owner": "IlyasKhallouki",
+        "repo": "hypruse",
+        "type": "github"
+      }
+    },
     "justnixvim": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -511,6 +531,7 @@
       "inputs": {
         "fleettui": "fleettui",
         "home-manager": "home-manager",
+        "hypruse": "hypruse",
         "justnixvim": "justnixvim",
         "nixos-cli": "nixos-cli",
         "nixos-mailserver": "nixos-mailserver",
@@ -675,17 +696,17 @@
     },
     "unstable-nixpkgs_2": {
       "locked": {
-        "lastModified": 1793110635,
-        "narHash": "sha256-dhoW6VgFWlaodSY5jrBn+CF2FLmaUvDVgM7+C7T2+NM=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "31ecbaca1bdefa45dffc409f0250bd8039ea0010",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
-        "rev": "31ecbaca1bdefa45dffc409f0250bd8039ea0010",
         "type": "github"
       }
     }

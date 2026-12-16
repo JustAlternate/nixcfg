@@ -49,6 +49,9 @@
   };
 
   services = {
+    # AT-SPI bus for hypruse ui/click_ui/background mode
+    dbus.packages = [ pkgs.at-spi2-core ];
+
     openssh.enable = true;
 
     xserver.wacom.enable = true;
@@ -80,9 +83,9 @@
     };
   };
 
-  environment.etc."xdg/hypr/hyprland.conf".text = ''
-    monitor = eDP-1, 2880x1800@120, 0x0, 1.5, vrr, 2, bitdepth, 10, cm, srgb
-    monitor = HDMI-A-1, 2560x1440@74.92, 1920x0, 1
+  environment.etc."xdg/hypr/hyprland.lua".text = ''
+    hl.monitor({ output = "eDP-1", mode = "2880x1800@120", position = "0x0", scale = 1.5, vrr = 2, bitdepth = 10, cm = "srgb" })
+    hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@74.92", position = "1920x0", scale = 1 })
   '';
 
   system.stateVersion = "26.05";

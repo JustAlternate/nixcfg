@@ -53,10 +53,10 @@
 
   programs.dconf.enable = true;
 
-  environment.etc."xdg/hypr/hyprland.conf".text = ''
-    env = WLR_DRM_DEVICES,/dev/dri/card0:/dev/dri/card1
-    monitor=eDP-1,1920x1080,0x1080,1
-    monitor=HDMI-A-1,1920x1080,0x0,1
+  environment.etc."xdg/hypr/hyprland.lua".text = ''
+    hl.env("WLR_DRM_DEVICES", "/dev/dri/card0:/dev/dri/card1")
+    hl.monitor({ output = "eDP-1", mode = "1920x1080", position = "0x1080", scale = 1 })
+    hl.monitor({ output = "HDMI-A-1", mode = "1920x1080", position = "0x0", scale = 1 })
   '';
 
   system.stateVersion = "24.05";

@@ -5,11 +5,10 @@
     # nixpkgs
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
 
-    # Pinned to the last revision whose opencode 2.1.4 still builds: nixpkgs
-    # after this ships opencode 2.2.5 with a stale node_modules FOD hash
-    # (specified xfOVcw1…, built prx9dX7…), so `nixos-rebuild switch` dies.
-    # Unpin once nixpkgs fixes the hash; deepseek-harness 0.2.1-rc.3 is here.
-    unstable-nixpkgs.url = "github:nixos/nixpkgs/31ecbaca1bdefa45dffc409f0250bd8039ea0010";
+    # Tracks nixos-unstable branch; move with `nix flake update unstable-nixpkgs`.
+    # (Was hash-pinned at 31ecbaca for opencode 2.2.5's stale FOD hash; fixed
+    # upstream — HEAD opencode 2.5.0 builds. Do not re-pin to a bare rev.)
+    unstable-nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     justnixvim.url = "github:JustAlternate/justnixvim";
 
@@ -39,6 +38,11 @@
 
     sharry = {
       url = "github:eikek/sharry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    hypruse = {
+      url = "github:IlyasKhallouki/hypruse";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

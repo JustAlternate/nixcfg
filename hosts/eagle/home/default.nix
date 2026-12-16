@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 let
   # Switches the internal panel refresh rate between the plugged-in and
   # portable profile. Invoked by the shared `startup` script if present, and
@@ -55,9 +55,13 @@ in
 {
   imports = [
     ../../../home
+    inputs.hypruse.homeModules.default
   ];
 
   zsh.hyprlandAutostart.enable = true;
+
+  # Computer use for Hyprland over MCP.
+  programs.hypruse.enable = true;
 
   home = {
     sessionPath = [

@@ -35,7 +35,7 @@ in
     playwright-mcp
 
     thunderbird
-    unstable.vesktop
+    vesktop
     birdtray
     patray
     fractal
