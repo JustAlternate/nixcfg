@@ -28,7 +28,7 @@
         "ctrl+shift+-=decrease_font_size:1"
 
         # Ctrl/Super + top-row → tmux jump-to-window (M-1..M-9, AZERTY-safe via physical key).
-        # Alt is unusable here: Hyprland mainMod is ALT_R and right-Alt is AltGr on fr layout.
+        # Alt is unusable here: left Alt is the Hyprland mainMod and right Alt is AltGr on fr layout.
         "super+physical:one=esc:1"
         "super+physical:two=esc:2"
         "super+physical:three=esc:3"
