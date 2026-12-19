@@ -1,8 +1,7 @@
 { pkgs, ... }:
 let
-  # Multilingual Nemotron 3.5 streaming needs sherpa-onnx >= 1.13 for
-  # prompt-index language routing; nixos-26.05 ships 1.12.38, and the
-  # unstable package set uses Python 3.14, so keep a small dedicated env.
+  # The Parakeet TDT v3 / multilingual models need sherpa-onnx >= 1.13;
+  # nixos-26.05 ships 1.12.x, so use a small unstable Python 3.14 env.
   sttPython = pkgs.unstable.python3.withPackages (ps: [
     ps.numpy
     ps.sherpa-onnx
@@ -10,13 +9,14 @@ let
 in
 {
   home.packages = [
-    # Local LLM runtime for lyria-live: llama.cpp with the Vulkan backend for
-    # the Radeon 780M iGPU (prefill) alongside AVX-512 CPU inference.
-    (pkgs.llama-cpp.override { vulkanSupport = true; })
-
-    # Python interpreter for lyria-live's local STT sidecar (sherpa-onnx).
-    (pkgs.writeShellScriptBin "lyria-stt-python" ''
+    # Python interpreter for Maestro's local STT sidecar (sherpa-onnx).
+    (pkgs.writeShellScriptBin "maestro-stt-python" ''
       exec ${sttPython}/bin/python3 "$@"
+    '')
+
+    # Maestro voice assistant (project binary in ~/projects/maestro).
+    (pkgs.writeShellScriptBin "maestro" ''
+      exec "$HOME/projects/maestro/maestro" "$@"
     '')
   ];
 }

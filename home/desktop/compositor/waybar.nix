@@ -17,7 +17,7 @@
         ];
         modules-left = [
           "hyprland/workspaces"
-          "custom/lyria"
+          "custom/maestro"
         ];
         modules-right = [
           "custom/media"
@@ -55,8 +55,8 @@
             ];
           };
         };
-        "custom/lyria" = {
-          exec = "cat \"\${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/lyria-live/status.json\" 2>/dev/null || true";
+        "custom/maestro" = {
+          exec = "cat \"\${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/maestro/status.json\" 2>/dev/null || true";
           interval = 1;
           return-type = "json";
           format = "{}";

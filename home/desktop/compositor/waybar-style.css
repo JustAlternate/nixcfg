@@ -94,26 +94,30 @@ window#waybar {
     color: rgba(238, 46, 36, 1);
 }
 
-#custom-lyria {
+#custom-maestro {
     padding: 0 6px;
     margin: 0 1px;
     color: @color2;
     border-radius: 6px;
 }
 
-#custom-lyria.recording {
+#custom-maestro.recording {
     color: #ff5f56;
 }
 
-#custom-lyria.crafting {
+#custom-maestro.thinking {
     color: #f0c674;
 }
 
-#custom-lyria.generating {
+#custom-maestro.acting {
+    color: #61afef;
+}
+
+#custom-maestro.generating {
     color: #b294bb;
 }
 
-#custom-lyria.playing {
+#custom-maestro.playing {
     color: #8abeb7;
 }
 
