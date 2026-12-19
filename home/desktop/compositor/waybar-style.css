@@ -94,6 +94,29 @@ window#waybar {
     color: rgba(238, 46, 36, 1);
 }
 
+#custom-lyria {
+    padding: 0 6px;
+    margin: 0 1px;
+    color: @color2;
+    border-radius: 6px;
+}
+
+#custom-lyria.recording {
+    color: #ff5f56;
+}
+
+#custom-lyria.crafting {
+    color: #f0c674;
+}
+
+#custom-lyria.generating {
+    color: #b294bb;
+}
+
+#custom-lyria.playing {
+    color: #8abeb7;
+}
+
 #custom-yubilock {
     padding: 0 10px;
     border-radius: 10px;
