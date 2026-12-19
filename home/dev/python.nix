@@ -38,6 +38,7 @@
         pymysql
         requests
         sentencepiece
+        sherpa-onnx
         sqlglot
         tkinter
         transformers
