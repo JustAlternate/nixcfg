@@ -2,7 +2,8 @@
 {
   services.dawarich = {
     enable = true;
-    package = pkgs.unstable.dawarich; # pin reason: stable 1.7.5 << running 1.10.3, Rails DB migrations do not roll back
+    # pin reason: security release 1.26.0 is not in stable; Rails DB migrations do not roll back.
+    package = pkgs.beaverSecurity.dawarich1260;
     localDomain = "geo.justalternate.com";
     webPort = 3001;
     environment = {
