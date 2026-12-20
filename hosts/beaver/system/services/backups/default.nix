@@ -5,6 +5,8 @@
 }:
 let
   sftpUser = config.sops.placeholder."RESTIC/SFTP_USER";
+  sftpOption = "sftp.command='${pkgs.sshpass}/bin/sshpass -e ssh -p 23 -o StrictHostKeyChecking=yes u641107@u641107.your-storagebox.de -s sftp'";
+  resticCmd = "${pkgs.restic}/bin/restic -o ${sftpOption}";
 in
 {
   programs.ssh.knownHosts = {
@@ -51,7 +53,7 @@ in
   services.restic.backups = {
     beaver = {
       environmentFile = "/run/restic-beaver-env";
-      initialize = true;
+      initialize = false;
 
       paths = [
         "/var/lib/bitwarden_rs"
@@ -71,10 +73,8 @@ in
         "/var/lib/private/open-webui/data"
         "/var/backup/sqlite"
         "/root/polynovel"
-        "/root/nixcfg"
-        "/root/.config/opencode"
-        "/root/.local/share/opencode/storage"
-        "/root/.local/share/opencode/snapshot"
+        "/var/backup/nixcfg/nixcfg-HEAD.tar"
+        # Keep recovery keys until independent offline escrow is verified; see RUNBOOK.md.
         "/root/.config/sops/age/keys.txt"
         "/etc/ssh/ssh_host_ed25519_key"
         "/etc/ssh/ssh_host_ed25519_key.pub"
@@ -86,9 +86,18 @@ in
 
       exclude = [
         "*.log"
+        "*.log.*"
         ".cache"
+        ".git"
+        ".cptr"
+        ".ori"
+        ".opencode"
+        ".env"
+        ".env.*"
         "/var/lib/headscale/.cache"
-        "/root/.config/opencode/node_modules"
+        "/root/.config/opencode"
+        "/root/.local/share/opencode"
+        "/var/backup/sqlite/opencode.db*"
         "/var/lib/private/open-webui/data/cache"
       ];
 
@@ -96,7 +105,20 @@ in
         #!${pkgs.runtimeShell}
         set -euo pipefail
         umask 077
-        install -d -m 0700 /var/backup/sqlite
+
+        if ${resticCmd} cat config >/dev/null; then
+          :
+        else
+          rc=$?
+          if [ "$rc" -ne 10 ]; then
+            echo "Cannot open restic repository (exit $rc); refusing backup/prune" >&2
+            exit "$rc"
+          fi
+          ${resticCmd} init
+        fi
+        ${resticCmd} check --read-data-subset=1%
+
+        install -d -m 0700 /var/backup/sqlite /var/backup/nixcfg
         tmp=""
         trap 'if [ -n "$tmp" ]; then rm -f -- "$tmp" "$tmp-wal" "$tmp-shm"; fi' EXIT
 
@@ -124,7 +146,19 @@ in
         backup_sqlite /var/lib/grafana/data/grafana.db grafana.db
         backup_sqlite /var/lib/private/open-webui/data/webui.db open-webui.db
         backup_sqlite /var/lib/private/open-webui/data/vector_db/chroma.sqlite3 open-webui-chroma.db
-        backup_sqlite /root/.local/share/opencode/opencode.db opencode.db
+
+        tmp=$(mktemp /var/backup/nixcfg/.archive.XXXXXXXX)
+        ${pkgs.git}/bin/git -C /root/nixcfg archive \
+          --format=tar --output="$tmp" HEAD \
+          -- . \
+          ':(exclude,glob)**/.env' \
+          ':(exclude,glob)**/.env.*' \
+          ':(exclude,glob)**/.cptr/**' \
+          ':(exclude,glob)**/.ori/**' \
+          ':(exclude,glob)**/.opencode/**' \
+          ':(exclude,glob)**/auth.json'
+        mv -f -- "$tmp" /var/backup/nixcfg/nixcfg-HEAD.tar
+        tmp=""
       '';
 
       timerConfig = {
@@ -144,9 +178,7 @@ in
         "--read-data-subset=1%"
       ];
 
-      extraOptions = [
-        "sftp.command='${pkgs.sshpass}/bin/sshpass -e ssh -p 23 -o StrictHostKeyChecking=yes u641107@u641107.your-storagebox.de -s sftp'"
-      ];
+      extraOptions = [ sftpOption ];
     };
   };
 

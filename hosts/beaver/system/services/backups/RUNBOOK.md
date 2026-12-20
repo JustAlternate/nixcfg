@@ -28,7 +28,7 @@ beaver                                     Hetzner Storage Box (hel1)
 │   /var/lib/private/goatcounter│
 │   /var/lib/private/gotify-server│
 │   Open WebUI, PolyNovel,     │
-│   OpenCode, nixcfg, keys     │
+│   clean nixcfg HEAD, keys*   │
 │   /var/backup/sqlite         │
 └──────────────────────────────┘
 ```
@@ -40,7 +40,7 @@ beaver                                     Hetzner Storage Box (hel1)
 | PG dumps      | daily @ 00:00 and before Restic | Latest and previous |
 | SQLite copies | before each Restic run | Latest local copy        |
 | Restic backup | Mon, Thu @ ~03:00  | 7 daily, 4 weekly, 6 monthly |
-| Restic check  | after each backup  | `--read-data-subset=1%`       |
+| Restic check  | before and after each backup | `--read-data-subset=1%`       |
 | Integrity test| manual (quarterly) | See "Integrity test" below    |
 
 The `archive-moon` tag preserves the separate `/var/www/justalternate.com/moon`
@@ -48,14 +48,18 @@ snapshot indefinitely. Snapshot `92622200` contains the archived moon page and
 video; restore it by snapshot ID if needed.
 
 Restic saves Open WebUI data (including uploads and the vector index), PolyNovel,
-OpenCode settings and history, the Nix configuration, SOPS age key and SSH host
-keys. Open WebUI's model caches and OpenCode's installed dependencies are omitted.
-Backups are encrypted, but the local SQLite copies under `/var/backup/sqlite` are
-plaintext application data and are readable only by root.
+a clean archive of committed `nixcfg` HEAD, the SOPS age key and SSH host keys.
+Open WebUI's model caches are omitted. OpenCode settings, chat history and
+provider authentication data are intentionally not saved; reauthenticate those
+providers after recovery. Backups are encrypted, but the local SQLite copies
+under `/var/backup/sqlite` are plaintext application data and are readable only
+by root.
 
 The Restic password, Storage Box credentials, and SOPS age key must also be stored
 somewhere accessible independently of Beaver and its Vaultwarden. A copy inside
-the Restic repository cannot unlock that same repository.
+the Restic repository cannot unlock that same repository. Private keys remain in
+the general backup temporarily; remove them only after the offline escrow below
+has been created and restoration-tested.
 
 ## SQLite recovery
 
@@ -72,13 +76,51 @@ them instead of the live database files captured separately:
 | `grafana.db` | `/var/lib/grafana/data/grafana.db` |
 | `open-webui.db` | `/var/lib/private/open-webui/data/webui.db` |
 | `open-webui-chroma.db` | `/var/lib/private/open-webui/data/vector_db/chroma.sqlite3` |
-| `opencode.db` | `/root/.local/share/opencode/opencode.db` |
 
 Stop the affected service before replacing its database, remove stale `-wal` and
 `-shm` files, and restore the destination's ownership and permissions. Open
 WebUI's uploads and vector index files are copied while the service is running;
 they are not an atomic snapshot with its databases, so test recovery and rebuild
 the index if necessary.
+
+## Configuration archive
+
+Each backup creates `/var/backup/nixcfg/nixcfg-HEAD.tar` atomically from the
+committed `HEAD` of `/root/nixcfg`. It contains no `.git` directory, uncommitted
+changes, untracked files, `.env` files, or ignored chat/session directories.
+Inspect and restore it with:
+
+```bash
+git get-tar-commit-id /var/backup/nixcfg/nixcfg-HEAD.tar
+tar -tf /var/backup/nixcfg/nixcfg-HEAD.tar
+mkdir -p /tmp/nixcfg-restore
+tar -xf /var/backup/nixcfg/nixcfg-HEAD.tar -C /tmp/nixcfg-restore
+```
+
+Create a separate encrypted `git bundle` if history recovery is required.
+
+## Integrity and pruning order
+
+The service performs repository initialization if needed, a `1%` integrity
+check, SQLite/archive preparation, backup, unlock, prune, and a final `1%`
+check. A failed precheck aborts before backup or pruning. The quarterly manual
+`restic check --read-data` remains necessary for full-data verification.
+
+## Sensitive data and recovery-key escrow
+
+New snapshots exclude Git history, `.env` files, ignored chat/task logs, and
+OpenCode configuration/history/authentication data. Existing snapshots can
+still contain that material; changing exclusions does not erase it. Review
+snapshot IDs and retention groups with `restic forget --dry-run` before an
+approved `forget`/`prune`, especially because backup paths changed.
+
+Before removing the SOPS age key or SSH host private keys from the general
+backup, create and restoration-test an encrypted offline/immutable escrow,
+independent of beaver, Vaultwarden, and this Restic repository. Include the
+Restic password, Storage Box credentials, SOPS age identity, and any SSH host
+keys whose identity must be preserved. Document the escrow location without
+recording secrets. Also arrange an independent immutable backup copy and
+periodic restoration tests.
 
 ## Files
 
