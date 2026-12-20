@@ -43,8 +43,8 @@
           "postmaster@justalternate.com"
           "loicw@mail.justalternate.com"
           "dawarich@justalternate.com"
-          "@justalternate.fr"
         ];
+        catchAll = [ "justalternate.fr" ];
       };
       "monitor@justalternate.com" = {
         hashedPasswordFile = config.sops.secrets."MAIL_MONITOR/HASHED_PASSWORD".path;
