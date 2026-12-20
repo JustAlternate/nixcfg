@@ -49,8 +49,11 @@
   };
 
   services = {
-    # AT-SPI bus for hypruse ui/click_ui/background mode
-    dbus.packages = [ pkgs.at-spi2-core ];
+    # AT-SPI accessibility bus for hypruse ui/click_ui/background mode.
+    # Enabling the NixOS module also stops it from forcing NO_AT_BRIDGE=1 and
+    # GTK_A11Y=none in the session environment, and installs the systemd user
+    # unit at-spi-dbus-bus.service needed by DBus activation.
+    gnome.at-spi2-core.enable = true;
 
     openssh.enable = true;
 

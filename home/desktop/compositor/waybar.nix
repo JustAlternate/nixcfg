@@ -17,6 +17,7 @@
         ];
         modules-left = [
           "hyprland/workspaces"
+          "custom/maestro"
         ];
         modules-right = [
           "custom/media"
@@ -53,6 +54,14 @@
               "10"
             ];
           };
+        };
+        "custom/maestro" = {
+          exec = "cat \"\${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/maestro/status.json\" 2>/dev/null || true";
+          interval = 1;
+          return-type = "json";
+          format = "{}";
+          tooltip = true;
+          escape = false;
         };
         "clock" = {
           format = "  {:L%H:%M}";

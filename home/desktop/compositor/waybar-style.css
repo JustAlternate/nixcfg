@@ -94,6 +94,33 @@ window#waybar {
     color: rgba(238, 46, 36, 1);
 }
 
+#custom-maestro {
+    padding: 0 6px;
+    margin: 0 1px;
+    color: @color2;
+    border-radius: 6px;
+}
+
+#custom-maestro.recording {
+    color: #ff5f56;
+}
+
+#custom-maestro.thinking {
+    color: #f0c674;
+}
+
+#custom-maestro.acting {
+    color: #61afef;
+}
+
+#custom-maestro.generating {
+    color: #b294bb;
+}
+
+#custom-maestro.playing {
+    color: #8abeb7;
+}
+
 #custom-yubilock {
     padding: 0 10px;
     border-radius: 10px;
