@@ -48,7 +48,7 @@
     ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.rauthy}/bin/rauthy serve --config-file ${./config.toml} --secrets-file ${
+      ExecStart = "${pkgs.beaverSecurity.rauthy0372}/bin/rauthy serve --config-file ${./config.toml} --secrets-file ${
         config.sops.secrets."RAUTHY/secrets.toml".path
       }";
       Restart = "on-failure";
@@ -88,8 +88,9 @@
         proxy_buffering off;
 
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Forwarded "";
       '';
     };
   };

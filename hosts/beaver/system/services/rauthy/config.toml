@@ -35,7 +35,7 @@ rauthy_admin_email = "loicw@justalternate.com"
 smtp_url = "127.0.0.1"
 smtp_port = 25
 smtp_from = "Rauthy <rauthy@justalternate.com>"
-danger_insecure = true
+smtp_tls_mode = "danger-insecure"
 
 [events]
 email = "loicw@justalternate.com"
