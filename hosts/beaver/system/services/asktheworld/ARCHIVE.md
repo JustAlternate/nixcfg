@@ -15,7 +15,8 @@ automatically on a visitor's first page load.
 - A source-only archive (without `.env`, Git data, caches, logs, or
   `node_modules`) is stored at:
   `/var/backup/asktheworld/world-heatmap-2026-12-20.tar.gz`
-  (root-owned, mode `0600`).
+  (root-owned, mode `0600`). New Restic snapshots include this directory after
+  the backup configuration is activated; existing snapshots are unchanged.
 
 ## Restoration
 

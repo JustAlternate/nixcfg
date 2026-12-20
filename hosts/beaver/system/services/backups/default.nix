@@ -73,6 +73,7 @@ in
         "/var/lib/private/open-webui/data"
         "/var/backup/sqlite"
         "/root/polynovel"
+        "/var/backup/asktheworld"
         "/var/backup/nixcfg/nixcfg-HEAD.tar"
         # Keep recovery keys until independent offline escrow is verified; see RUNBOOK.md.
         "/root/.config/sops/age/keys.txt"

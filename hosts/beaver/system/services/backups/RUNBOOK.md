@@ -28,6 +28,7 @@ beaver                                     Hetzner Storage Box (hel1)
 │   /var/lib/private/goatcounter│
 │   /var/lib/private/gotify-server│
 │   Open WebUI, PolyNovel,     │
+│   AskTheWorld source archive │
 │   clean nixcfg HEAD, keys*   │
 │   /var/backup/sqlite         │
 └──────────────────────────────┘
@@ -48,8 +49,8 @@ snapshot indefinitely. Snapshot `92622200` contains the archived moon page and
 video; restore it by snapshot ID if needed.
 
 Restic saves Open WebUI data (including uploads and the vector index), PolyNovel,
-a clean archive of committed `nixcfg` HEAD, the SOPS age key and SSH host keys.
-Open WebUI's model caches are omitted. OpenCode settings, chat history and
+the source-only AskTheWorld archive, a clean archive of committed `nixcfg` HEAD,
+the SOPS age key and SSH host keys. Open WebUI's model caches are omitted. OpenCode settings, chat history and
 provider authentication data are intentionally not saved; reauthenticate those
 providers after recovery. Backups are encrypted, but the local SQLite copies
 under `/var/backup/sqlite` are plaintext application data and are readable only
@@ -91,7 +92,7 @@ changes, untracked files, `.env` files, or ignored chat/session directories.
 Inspect and restore it with:
 
 ```bash
-git get-tar-commit-id /var/backup/nixcfg/nixcfg-HEAD.tar
+git get-tar-commit-id < /var/backup/nixcfg/nixcfg-HEAD.tar
 tar -tf /var/backup/nixcfg/nixcfg-HEAD.tar
 mkdir -p /tmp/nixcfg-restore
 tar -xf /var/backup/nixcfg/nixcfg-HEAD.tar -C /tmp/nixcfg-restore
