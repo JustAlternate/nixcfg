@@ -12,8 +12,6 @@
 
     # pin reason: user-approved security migrations on 2026-12-20; isolated from shared unstable consumers.
     beaver-security.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
-    # Temporary Rauthy 0.37 migration step; removed after the 0.38 upgrade.
-    rauthy-037.url = "github:nixos/nixpkgs/cb9dccdf46a4dd1a5c87b7463bf21c2c9d3520f1";
 
     justnixvim.url = "github:JustAlternate/justnixvim";
 
@@ -57,7 +55,6 @@
       nixpkgs,
       unstable-nixpkgs,
       beaver-security,
-      rauthy-037,
       home-manager,
       nixos-cli,
       ...
@@ -86,11 +83,6 @@
             }).extend
               (
                 _final: securityPrev: {
-                  rauthy0372 =
-                    (import rauthy-037 {
-                      system = prev.stdenv.hostPlatform.system;
-                      config.allowUnfree = true;
-                    }).rauthy;
                   rauthy0384 = securityPrev.callPackage ./packages/rauthy/package.nix { };
                   openWebui0143 = securityPrev.callPackage ./packages/open-webui/package.nix {
                     python3Packages = securityPrev.python312Packages;

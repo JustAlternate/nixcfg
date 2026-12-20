@@ -48,7 +48,7 @@
     ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.beaverSecurity.rauthy0372}/bin/rauthy serve --config-file ${./config.toml} --secrets-file ${
+      ExecStart = "${pkgs.beaverSecurity.rauthy0384}/bin/rauthy serve --config-file ${./config.toml} --secrets-file ${
         config.sops.secrets."RAUTHY/secrets.toml".path
       }";
       Restart = "on-failure";

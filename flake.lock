@@ -543,22 +543,6 @@
         "type": "github"
       }
     },
-    "rauthy-037": {
-      "locked": {
-        "lastModified": 1793082102,
-        "narHash": "sha256-bcj4EiZ2CEPc1r2k14QwZ6+BtUB/F9nNmStYgxCS4Uw=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "cb9dccdf46a4dd1a5c87b7463bf21c2c9d3520f1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "cb9dccdf46a4dd1a5c87b7463bf21c2c9d3520f1",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "beaver-security": "beaver-security",
@@ -569,7 +553,6 @@
         "nixos-cli": "nixos-cli",
         "nixos-mailserver": "nixos-mailserver",
         "nixpkgs": "nixpkgs_4",
-        "rauthy-037": "rauthy-037",
         "sharry": "sharry",
         "sops-nix": "sops-nix",
         "unstable-nixpkgs": "unstable-nixpkgs_2"
