@@ -1,3 +1,4 @@
+# Archived 2026-12-20: intentionally not imported. See ARCHIVE.md.
 { config, pkgs, ... }:
 {
   users.users.asktheworld = {
