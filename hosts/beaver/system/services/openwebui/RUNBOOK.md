@@ -23,7 +23,7 @@ Browser ──HTTPS──▶ nginx (ai.justalternate.com)
 
 ## Model visibility (read this before touching the admin UI)
 
-Open WebUI 0.11 builds its model list from two sources:
+Open WebUI 0.14.3 builds its model list from two sources:
 
 1. **Provider models** — fetched live from each enabled connection.
 2. **Workspace "override" rows** — rows in the `model` table with
@@ -77,13 +77,38 @@ sudo sqlite3 /var/lib/open-webui/data/webui.db \
   "SELECT id, is_active FROM model WHERE base_model_id IS NULL;"
 ```
 
-Backup (stop the service for a consistent copy):
+Backup (stop the service for a consistent copy of the database, uploads, and
+vector index):
 
 ```bash
+backup_dir="/root/webui-backup-$(date +%F-%H%M%S)"
+sudo install -d -m 0700 "$backup_dir"
 sudo systemctl stop open-webui
-sudo cp /var/lib/open-webui/data/webui.db{,-wal,-shm} /root/webui-backup-$(date +%F)/
+sudo cp -a /var/lib/private/open-webui/data/. "$backup_dir"/
 sudo systemctl start open-webui
 ```
+
+The current security target is Open WebUI 0.14.3. Do not stop at 0.13.0–0.13.4,
+which have a critical preview-path advisory when terminals are configured.
+If session-token theft is suspected, revoke user sessions after upgrading and
+restart the service to drop prepared live streams.
+
+## 0.14 migration notes
+
+- Expect users to sign in again. Browser tokens move to HTTP-only cookies with
+  short-lived renewal; browsers need Web Crypto and IndexedDB. Review scripted
+  clients separately because browser responses no longer expose a copyable JWT.
+- Review folder memories and existing sharing grants before upgrading. ColBERT
+  is no longer bundled, and legacy Office formats can require an external
+  extractor.
+- The local package uses the host's cached Python 3.13 stack and Monty 1.7.0
+  instead of Python 3.12 because the Python 3.12 closure needs more store space
+  than beaver has available. Upstream declares Python `<3.13`; dependency
+  versions are relaxed, so verify Monty `run_program`/automation callbacks,
+  audio/video, calendar, spreadsheet, streamed chat, WebSockets, and HTTP
+  polling fallback.
+- Rollback requires restoring the full offline data copy as well as the previous
+  package. Never start 0.12.2 directly on a database migrated by 0.13+.
 
 ## Connections
 

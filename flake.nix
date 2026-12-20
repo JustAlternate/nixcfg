@@ -84,8 +84,15 @@
               (
                 _final: securityPrev: {
                   rauthy0384 = securityPrev.callPackage ./packages/rauthy/package.nix { };
+                  # Open WebUI 0.14.3 uses the cached host Python 3.13 stack; see packages/open-webui/README.md.
                   openWebui0143 = securityPrev.callPackage ./packages/open-webui/package.nix {
-                    python3Packages = securityPrev.python312Packages;
+                    python3Packages =
+                      (import nixpkgs {
+                        system = prev.stdenv.hostPlatform.system;
+                        config.allowUnfree = true;
+                      }).python313Packages;
+                    zstdLib = securityPrev.zstd;
+                    aiohttpLib = securityPrev.python313Packages.aiohttp;
                   };
                   dawarich1260 = securityPrev.callPackage ./packages/dawarich/package.nix { };
                 }

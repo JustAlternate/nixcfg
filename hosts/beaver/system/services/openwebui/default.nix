@@ -14,11 +14,14 @@ in
   services = {
     open-webui = {
       enable = true;
+      package = pkgs.beaverSecurity.openWebui0143;
       port = 3040;
       host = "127.0.0.1";
       openFirewall = false;
       environmentFile = config.sops.secrets."OPENWEBUI/ENV".path;
       environment = {
+        HOME = config.services.open-webui.stateDir;
+        WEBUI_URL = "https://ai.justalternate.com";
         WEBUI_CORS_ALLOW_ORIGIN = "https://ai.justalternate.com";
         USER_AGENT = "open-webui (beaver; justalternate.com)";
         # The Admin -> Models create/sync flow writes inactive base_model_id=NULL

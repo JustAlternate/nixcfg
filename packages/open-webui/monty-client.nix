@@ -49,6 +49,8 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # runs ruff from their crate inputs, but fails with lint checks
     "tests/test_readme_examples.py"
+    # test-only helper requires opentelemetry-sdk newer than stable python313Packages
+    "tests/test_telemetry.py"
     # timing sensitive
     "tests/test_threading.py::test_parallel_exec_ext_functions"
   ];

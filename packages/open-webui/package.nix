@@ -4,6 +4,11 @@
   fetchFromGitHub,
   python3Packages,
   fetchurl,
+  aws-lc,
+  pkg-config,
+  rustPlatform,
+  zstdLib,
+  aiohttpLib,
 }:
 let
   pname = "open-webui";
@@ -16,10 +21,32 @@ let
     hash = "sha256-GQe3ETy15YefcNu089zRIjszoBKFA+9jK5j6guLluqg=";
   };
 
+  # Put idna 3.20 and aiohttp 3.14.5 ahead of the stable set's older versions
+  # at runtime without rebuilding every consumer. httpx2 2.13.1 uses
+  # idna.decode(..., display=True), and Open WebUI imports aiohttp's
+  # encode_basic_auth.
+  idna20 = python3Packages.callPackage ./idna.nix { };
+
+  # Build Monty with the isolated Rust/native dependency set while keeping
+  # Open WebUI's Python runtime from the host's cached Python 3.13 packages.
   python3Packages' = python3Packages.overrideScope (
     final: _prev: {
-      pydantic-monty-runtime = final.callPackage ./monty-runtime.nix { };
-      pydantic-monty-client = final.callPackage ./monty-client.nix { };
+      # Open WebUI 0.14.3 needs mcp 2.3.0, httpx2 >= 2.10.0,
+      # uv-dynamic-versioning >= 0.14.1, and dunamai ~=1.26.1; the stable
+      # Python 3.13 set has older versions of all four.
+      dunamai = final.callPackage ./dunamai.nix { };
+      uv-dynamic-versioning = final.callPackage ./uv-dynamic-versioning.nix { };
+      httpcore2 = final.callPackage ./httpcore2.nix { };
+      httpx2 = final.callPackage ./httpx2.nix { };
+      mcp-types = final.callPackage ./mcp-types.nix { };
+      mcp = final.callPackage ./mcp.nix { };
+      pydantic-monty-runtime = final.callPackage ./monty-runtime.nix {
+        inherit pkg-config rustPlatform;
+        zstd = zstdLib;
+      };
+      pydantic-monty-client = final.callPackage ./monty-client.nix {
+        inherit aws-lc pkg-config rustPlatform;
+      };
       pydantic-monty_1 = final.callPackage ./monty.nix { };
       pydantic-monty = final.pydantic-monty_1;
     }
@@ -49,7 +76,7 @@ let
     postPatch = ''
       substituteInPlace package.json \
         --replace-fail "npm run pyodide:fetch && " "" \
-        --replace-fail "--max-old-space-size=12288" "--max-old-space-size=6144"
+        --replace-fail "--max-old-space-size=12288" "--max-old-space-size=8192"
     '';
 
     env = {
@@ -269,6 +296,10 @@ python3Packages'.buildPythonApplication (finalAttrs: {
     "--set"
     "MONTY_BIN"
     "${python3Packages'.pydantic-monty-runtime}/bin/monty"
+    "--prefix"
+    "PYTHONPATH"
+    ":"
+    "${idna20}/${python3Packages.python.sitePackages}:${aiohttpLib}/${python3Packages.python.sitePackages}"
   ];
 
   passthru = {
