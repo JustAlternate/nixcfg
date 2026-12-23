@@ -7,7 +7,7 @@
 
 {
   imports = [
-    inputs.nixos-mailserver.nixosModule
+    inputs.nixos-mailserver.nixosModules.default
   ];
 
   services = {

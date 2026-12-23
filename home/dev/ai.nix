@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
   # The Parakeet TDT v3 / multilingual models need sherpa-onnx >= 1.13;
-  # nixos-26.05 ships 1.12.x, so use a small unstable Python 3.14 env.
+  # keep them in a small dedicated Python 3.14 env.
   sttPython = pkgs.unstable.python3.withPackages (ps: [
     ps.numpy
     ps.sherpa-onnx

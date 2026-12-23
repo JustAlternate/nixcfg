@@ -6,10 +6,13 @@ It is used only by beaver through `pkgs.beaverSecurity.openWebui0143`.
 
 ## Runtime requirements
 
-- Upstream declares Python `>=3.11,<3.13`, but this build uses the host's
-  cached `python313Packages` stack. The Python 3.12 closure requires roughly
-  17.6 GiB unpacked on beaver, which does not fit the available store space.
-  Runtime behavior is therefore verified explicitly on Python 3.13.18.
+- Upstream declares Python `>=3.11,<3.13`, but this build uses the
+  `python313Packages` stack from the `nixpkgs-openwebui` flake input, pinned at
+  `02c2b5b48355961ddce5bb2b7d5dd1a56449ed65` (nixos-26.05). The Python 3.12
+  closure requires roughly 17.6 GiB unpacked on beaver, which does not fit the
+  available store space. Runtime behavior is therefore verified explicitly on
+  Python 3.13.18. Keeping the 26.05 pin avoids rebuilding the Python 3.13/ML
+  closure on beaver after the NixOS 26.11 upgrade.
 - `monty.nix`, `monty-client.nix`, and `monty-runtime.nix` vendor the Monty 1.7.0
   recipes from NixOS/nixpkgs PR #604020 (head `172b6b2f0ba0b25fbe5d908e4b29371569d4c388`).
   Open WebUI 0.14.3 pins Monty 1.6.0, but the package's existing relaxed

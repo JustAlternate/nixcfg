@@ -41,7 +41,7 @@ in
     fractal
 
     bitwarden-desktop
-    libreoffice-qt-fresh
+    libreoffice-qt
     texliveFull
     wireguard-ui
     wg-netmanager

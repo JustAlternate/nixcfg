@@ -3,7 +3,7 @@
 
   inputs = {
     # nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # Tracks nixos-unstable branch; move with `nix flake update unstable-nixpkgs`.
     # (Was hash-pinned at 31ecbaca for opencode 2.2.5's stale FOD hash; fixed
@@ -13,13 +13,16 @@
     # pin reason: user-approved security migrations on 2026-12-20; isolated from shared unstable consumers.
     beaver-security.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
+    # pin reason: Open WebUI 0.14.3 keeps the verified 26.05 Python 3.13 stack; see packages/open-webui/README.md.
+    nixpkgs-openwebui.url = "github:nixos/nixpkgs/02c2b5b48355961ddce5bb2b7d5dd1a56449ed65";
+
     justnixvim.url = "github:JustAlternate/justnixvim";
 
     fleettui.url = "github:JustAlternate/fleettui";
 
     # home-manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -30,7 +33,7 @@
     };
 
     nixos-mailserver = {
-      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -55,6 +58,7 @@
       nixpkgs,
       unstable-nixpkgs,
       beaver-security,
+      nixpkgs-openwebui,
       home-manager,
       nixos-cli,
       ...
@@ -84,10 +88,10 @@
               (
                 _final: securityPrev: {
                   rauthy0384 = securityPrev.callPackage ./packages/rauthy/package.nix { };
-                  # Open WebUI 0.14.3 uses the cached host Python 3.13 stack; see packages/open-webui/README.md.
+                  # Open WebUI 0.14.3 uses the pinned 26.05 Python 3.13 stack; see packages/open-webui/README.md.
                   openWebui0143 = securityPrev.callPackage ./packages/open-webui/package.nix {
                     python3Packages =
-                      (import nixpkgs {
+                      (import nixpkgs-openwebui {
                         system = prev.stdenv.hostPlatform.system;
                         config.allowUnfree = true;
                       }).python313Packages;
