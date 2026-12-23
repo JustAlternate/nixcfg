@@ -75,6 +75,7 @@ in
       opentabletdriver
       power_profile
       unstable.codex
+      gamescope
     ];
   };
 }
