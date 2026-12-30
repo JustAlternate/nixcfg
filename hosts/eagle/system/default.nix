@@ -58,6 +58,13 @@
 
     xserver.wacom.enable = true;
 
+    # TBT5 eGPU dock (Intel, vendor 0x8087 device 0x1234): domain security=user parks it
+    # at authorized=0 on plug. Auto-authorize this dock's router UUID so PCIe tunneling
+    # to the RX 6800 XT comes up without manual `echo 1 > .../authorized`.
+    udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="thunderbolt", ENV{DEVTYPE}=="thunderbolt_device", ATTR{unique_id}=="cd7f8780-0079-9e99-ffff-ffffffffffff", ATTR{authorized}="1"
+    '';
+
     tlp.settings = {
       # Plugged-in (AC)
       CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
@@ -87,7 +94,8 @@
 
   environment.etc."xdg/hypr/hyprland.lua".text = ''
     hl.monitor({ output = "eDP-1", mode = "2880x1800@120", position = "0x0", scale = 1.5, vrr = 2, bitdepth = 10, cm = "srgb" })
-    hl.monitor({ output = "HDMI-A-1", mode = "2560x1440@74.92", position = "1920x0", scale = 1 })
+    -- eGPU RX 6800 XT HDMI output (iGPU internal HDMI stays HDMI-A-1)
+    hl.monitor({ output = "HDMI-A-2", mode = "2560x1440@74.92", position = "1920x0", scale = 1 })
   '';
 
   system.stateVersion = "26.05";

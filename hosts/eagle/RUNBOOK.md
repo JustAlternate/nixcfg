@@ -72,6 +72,13 @@ sudo systemd-cryptenroll --wipe-slot=0 /dev/disk/by-uuid/46c64a55-12ec-4dca-a2cb
 
 Keep at least one recovery method (second YubiKey or printed recovery key). To add recovery key: `sudo systemd-cryptenroll --recovery-key /dev/disk/by-uuid/46c64a55-12ec-4dca-a2cb-9be9687559ee`
 
+## eGPU dock (TBT5 + RX 6800 XT)
+
+- Must plug into the **rear USB-C port** (between HDMI and RJ45 LAN) — that is the laptop's only USB4 (40 Gbps) port. The left USB-C is USB 3.2 Gen2 (10 Gbps, DP alt-mode only) and only shows the dock's `TBT5` USB billboard device.
+- Left USB-C is used for USB-C PD charging (keep it free for charger or a PD-passthrough hub).
+- `domain0` has `security=user`, so `hosts/eagle/system/default.nix` has a `services.udev.extraRules` rule matching router `unique_id == cd7f8780-0079-9e99-ffff-ffffffffffff` that sets `authorized=1` on add. Manual fallback: `sudo sh -c 'echo 1 > /sys/bus/thunderbolt/devices/0-2/authorized'`.
+- When on the eGPU, its outputs are `card0` (`0a:00.0`) and the monitor on the card's HDMI is `HDMI-A-2` (`HDMI-A-1` is the iGPU HDMI). Hyprland config pins `HDMI-A-2` at 2560x1440@74.92.
+
 ## Rebuild / recovery
 
 ```bash
